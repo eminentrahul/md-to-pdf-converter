@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MD → PDF Converter — Markdown to PDF, free &amp; private</title>
+  <meta name="description" content="Convert Markdown (.md) files to beautifully formatted PDF, free. Runs entirely in your browser — your files never leave your device." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%236d28d9'/%3E%3Ctext x='50' y='62' font-size='34' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EM↓%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">M↓</div>
+      <div>
+        <h1>MD → PDF Converter</h1>
+        <p>Markdown to a beautifully formatted PDF. Free, instant, and private — everything runs in your browser.</p>
+      </div>
+    </div>
+    <a class="github-link" href="https://github.com/eminentrahul/md-to-pdf-converter" target="_blank" rel="noopener">GitHub ↗</a>
+  </header>
+
+  <main class="layout">
+    <section class="panel editor-panel" aria-label="Markdown editor">
+      <div class="panel-head">
+        <h2>Markdown</h2>
+        <div class="actions">
+          <label class="btn btn-ghost" for="fileInput">📂 Open .md file</label>
+          <input id="fileInput" type="file" accept=".md,.markdown,.mdown,.txt,text/markdown,text/plain" hidden />
+          <button class="btn btn-ghost" id="sampleBtn" type="button">Load sample</button>
+          <button class="btn btn-ghost" id="clearBtn" type="button">Clear</button>
+        </div>
+      </div>
+      <div class="drop-zone" id="dropZone">
+        <textarea id="editor" spellcheck="false" placeholder="# Paste your Markdown here…&#10;&#10;Or drag &amp; drop a .md file anywhere on this panel."></textarea>
+        <div class="drop-overlay" aria-hidden="true">Drop your .md file to load it</div>
+      </div>
+      <div class="editor-meta">
+        <span id="fileName">No file loaded — typing mode</span>
+        <span id="wordCount">0 words · 0 characters</span>
+      </div>
+    </section>
+
+    <section class="panel preview-panel" aria-label="PDF preview">
+      <div class="panel-head">
+        <h2>Preview</h2>
+        <div class="options">
+          <label>Theme
+            <select id="themeSelect">
+              <option value="clean" selected>Clean</option>
+              <option value="serif">Serif</option>
+              <option value="compact">Compact</option>
+            </select>
+          </label>
+          <label>Page
+            <select id="pageSelect">
+              <option value="a4" selected>A4</option>
+              <option value="letter">Letter</option>
+            </select>
+          </label>
+          <label>Margins
+            <select id="marginSelect">
+              <option value="10">Narrow</option>
+              <option value="15" selected>Normal</option>
+              <option value="22">Wide</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="preview-scroll">
+        <article id="preview" class="doc theme-clean"></article>
+      </div>
+
+      <div class="download-bar">
+        <input id="pdfName" type="text" value="document" aria-label="PDF file name" />
+        <span class="ext">.pdf</span>
+        <button class="btn btn-primary" id="downloadBtn" type="button">⬇ Download PDF</button>
+        <button class="btn btn-ghost" id="printBtn" type="button" title="Use your browser's print dialog — text stays selectable">🖨 Print / Save</button>
+      </div>
+      <p class="hint" id="statusHint">Tip: “Print / Save” keeps text selectable and links clickable. “Download PDF” renders exactly what you see.</p>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>🔒 Private by design: conversion happens locally in your browser. No uploads, no tracking, no sign-up.</span>
+    <span>Built by <a href="https://github.com/eminentrahul" target="_blank" rel="noopener">Rahul Prakash</a></span>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
