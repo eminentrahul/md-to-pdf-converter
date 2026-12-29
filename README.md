@@ -4,7 +4,7 @@ Convert Markdown (`.md`) files to beautifully formatted PDF — free,
 instant, and private. Everything runs in your browser; your files never
 leave your device.
 
-**Live demo:** deployed on Netlify (link added after first deploy).
+**Live demo:** https://md-to-pdf-converter.netlify.app/
 
 ## Features
 
